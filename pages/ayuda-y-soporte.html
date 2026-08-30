@@ -143,6 +143,15 @@
 
       <section class="ayuda-page">
 
+        <div class="top-nav-bar">
+          <nav aria-label="Ruta de navegación">
+            <small><a href="../index.html">Inicio</a> &gt; <span>Ayuda y soporte</span></small>
+          </nav>
+          <button type="button" class="btn-volver" onclick="history.back()">
+            ← Volver a la página anterior
+          </button>
+        </div>
+
         <!-- =================================================
              TÍTULO
         ================================================== -->
@@ -168,29 +177,37 @@
              BUSCADOR DE AYUDA
         ================================================== -->
 
-        <div class="ayuda-search">
+        <div class="ayuda-search-container">
+          <form class="ayuda-search" role="search" onsubmit="return validarBusquedaSoporte(event)">
+            <button type="submit" class="search-submit-btn" aria-label="Buscar ayuda">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="m20 20-4-4"></path>
+              </svg>
+            </button>
 
-          <svg
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-          >
-            <circle cx="11" cy="11" r="7"></circle>
-            <path d="m20 20-4-4"></path>
-          </svg>
+            <label class="visually-hidden" for="buscar-ayuda">
+              ¿En qué podemos ayudarte?
+            </label>
 
-          <label
-            class="visually-hidden"
-            for="buscar-ayuda"
-          >
-            Buscar ayuda
-          </label>
+            <input
+              type="search"
+              id="buscar-ayuda"
+              name="q"
+              placeholder="¿En qué podemos ayudarte?"
+              autocomplete="off"
+              aria-describedby="error-busqueda-soporte"
+            >
+          </form>
 
-          <input
-            type="search"
-            id="buscar-ayuda"
-            placeholder="¿En qué podemos ayudarte?"
-          >
-
+          <div id="error-busqueda-soporte" class="error-message-box" role="alert" style="display: none;">
+            <span class="error-icon" aria-hidden="true">⚠️</span>
+            <div class="error-text">
+              <strong id="diag-soporte-titulo">Error en la búsqueda:</strong>
+              <p id="diag-soporte-desc" class="error-desc"></p>
+              <p id="sol-soporte-desc" class="error-solucion"></p>
+            </div>
+          </div>
         </div>
 
         <!-- =================================================
@@ -441,6 +458,10 @@
 
         </section>
 
+        <div class="bottom-control-bar">
+          <a href="../index.html" class="btn-cancelar">Cancelar y volver al Inicio</a>
+        </div>
+
       </section>
 
     </main>
@@ -482,6 +503,45 @@
       <span>Ayuda</span>
     </a>
   </nav>
+
+  <script>
+    function validarBusquedaSoporte(event) {
+      const input = document.getElementById('buscar-ayuda');
+      const form = input.closest('.ayuda-search');
+      const errorBox = document.getElementById('error-busqueda-soporte');
+      const diagDesc = document.getElementById('diag-soporte-desc');
+      const solDesc = document.getElementById('sol-soporte-desc');
+
+      const valor = input.value.trim();
+
+
+      form.classList.remove('input-error-border');
+      errorBox.style.display = 'none';
+
+
+      if (valor === '') {
+        event.preventDefault();
+        form.classList.add('input-error-border');
+        diagDesc.textContent = 'No has escrito ningún término de búsqueda.';
+        solDesc.textContent = 'Por favor, ingresa el trámite o servicio que deseas consultar (ej. "Generar clave", "Citas médicas", "Fondos de reserva").';
+        errorBox.style.display = 'flex';
+        input.focus();
+        return false;
+      }
+
+      if (valor.length < 10) {
+        event.preventDefault();
+        form.classList.add('input-error-border');
+        diagDesc.textContent = 'El término de búsqueda es demasiado corto.';
+        solDesc.textContent = 'Escribe al menos 10 caracteres para sugerirte guías y respuestas precisas.';
+        errorBox.style.display = 'flex';
+        input.focus();
+        return false;
+      }
+
+      return true;
+    }
+  </script>
 
 </body>
 </html>

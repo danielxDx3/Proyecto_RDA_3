@@ -94,40 +94,52 @@
       </nav>
 
       <!-- BUSCADOR DEL ENCABEZADO -->
-
-      <form
-        class="header-search"
-        role="search"
-        action="#"
-        method="get"
-      >
-
-        <button
-          type="submit"
-          aria-label="Realizar búsqueda"
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="11" cy="11" r="7"></circle>
-            <path d="m20 20-4-4"></path>
-          </svg>
-        </button>
-
-        <label
-          class="visually-hidden"
-          for="busqueda"
-        >
-          Buscar
-        </label>
-
-        <input
-          type="search"
-          id="busqueda"
-          name="busqueda"
-          placeholder="Buscar"
-          autocomplete="off"
+      <div class="header-search-container">
+        <form
+          class="header-search"
+          role="search"
+          action="#"
+          method="get"
+          onsubmit="return validarBusquedaHeader(event)"
         >
 
-      </form>
+          <button
+            type="submit"
+            aria-label="Realizar búsqueda"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-4-4"></path>
+            </svg>
+          </button>
+
+          <label
+            class="visually-hidden"
+            for="busqueda"
+          >
+            Buscar
+          </label>
+
+          <input
+            type="search"
+            id="busqueda"
+            name="busqueda"
+            placeholder="Buscar"
+            autocomplete="off"
+            aria-describedby="error-busqueda-header"
+          >
+
+        </form>
+
+        <!-- CAJA DE ERROR DIAGNÓSTICA CON INDICACIONES DE RECUPERACIÓN -->
+        <div id="error-busqueda-header" class="error-message-box" role="alert" style="display: none;">
+          <span class="error-icon" aria-hidden="true">⚠️</span>
+          <div class="error-text">
+            <strong id="error-diagnostico-header">Error en la búsqueda</strong> 
+            <small id="error-solucion-header">Por favor, escribe un término para buscar.</small>
+          </div>
+        </div>
+      </div>
 
     </header>
 
@@ -184,6 +196,26 @@
 
         </div>
 
+      </section>
+
+      <section class="quick-filter-section" aria-label="Filtrado rápido de páginas y servicios">
+        <label for="filtro-rapido" class="visually-hidden">Buscar servicio o trámite directamente</label>
+        <input 
+          type="text" 
+          id="filtro-rapido" 
+          placeholder="⚡ ¿Qué trámite necesitas hacer hoy? (ej. Citas, Préstamos, Pensiones)..."
+          onkeyup="filtrarServiciosInicio()"
+          aria-describedby="error-filtro-rapido"
+        >
+
+        <!-- CAJA DE MENSAJE DIAGNÓSTICO SI NO EXISTEN RESULTADOS -->
+        <div id="error-filtro-rapido" class="error-message-box" role="alert" style="display: none; margin-top: 10px;">
+          <span class="error-icon" aria-hidden="true">🔍</span>
+          <div class="error-text">
+            <strong>No se encontraron coincidencias:</strong> 
+            <small>No hay accesos directos con ese nombre. Intenta buscar términos como "Salud", "Citas" o "Afiliados".</small>
+          </div>
+        </div>
       </section>
 
       <div
@@ -400,6 +432,74 @@
     </a>
 
   </nav>
+
+  <script>
+
+    function validarBusquedaHeader(event) {
+      const input = document.getElementById('busqueda');
+      const errorBox = document.getElementById('error-busqueda-header');
+      const diagnostico = document.getElementById('error-diagnostico-header');
+      const solucion = document.getElementById('error-solucion-header');
+
+      const valor = input.value.trim();
+
+      // Limpiar estado previo
+      input.classList.remove('input-error');
+      errorBox.style.display = 'none';
+
+
+      if (valor === '') {
+        event.preventDefault();
+        input.classList.add('input-error');
+        diagnostico.innerText = 'No has ingresado nada en la búsqueda.';
+        solucion.innerText = 'Escribe una palabra clave (ej. "Jubilación", "Citas") y presiona Buscar.';
+        errorBox.style.display = 'flex';
+        input.focus();
+        return false;
+      }
+
+      if (valor.length < 10) {
+        event.preventDefault();
+        input.classList.add('input-error');
+        diagnostico.innerText = 'Término de búsqueda demasiado corto.';
+        solucion.innerText = 'Ingresa al menos 10 letras para obtener resultados precisos.';
+        errorBox.style.display = 'flex';
+        input.focus();
+        return false;
+      }
+
+      return true;
+    }
+
+    function filtrarServiciosInicio() {
+      const query = document.getElementById('filtro-rapido').value.toLowerCase();
+      const chips = document.querySelectorAll('.quick-chip');
+      const errorFiltro = document.getElementById('error-filtro-rapido');
+      let encontrados = 0;
+      
+      chips.forEach(chip => {
+        const texto = chip.innerText.toLowerCase();
+        if (texto.includes(query)) {
+          chip.style.display = 'inline-block';
+          encontrados++;
+        } else {
+          chip.style.display = 'none';
+        }
+      });
+
+      if (query.length > 0 && encontrados === 0) {
+        errorFiltro.style.display = 'flex';
+      } else {
+        errorFiltro.style.display = 'none';
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.altKey && e.key.toLowerCase() === 's') window.location.href = './pages/marielenavasquez-salud.html';
+      if (e.altKey && e.key.toLowerCase() === 't') window.location.href = './pages/tramites-en-linea.html';
+      if (e.altKey && e.key.toLowerCase() === 'a') window.location.href = './pages/ayuda-y-soporte.html';
+    });
+  </script>
 
 </body>
 </html>

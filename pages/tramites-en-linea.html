@@ -146,6 +146,15 @@
 
     <main class="tramites-main">
 
+      <div class="top-nav-bar">
+        <nav aria-label="Ruta de navegación">
+          <small><a href="../index.html">Inicio</a> &gt; <span>Trámites en línea</span></small>
+        </nav>
+        <button type="button" class="btn-volver" onclick="history.back()">
+          ← Volver a la página anterior
+        </button>
+      </div>
+
       <section class="tramites-page">
 
         <!-- TÍTULO -->
@@ -163,7 +172,7 @@
              ALERTA INFORMATIVA
         ================================================== -->
 
-        <div class="tramites-alert">
+        <div class="tramites-alert warning-alert" role="region" aria-label="Instrucciones previas para trámites">
 
           <div class="tramites-alert-icon">
 
@@ -384,7 +393,34 @@
 
       </section>
 
+      <div class="bottom-control-bar">
+        <a href="../index.html" class="btn-cancelar">Cancelar y volver al Inicio</a>
+      </div>
+
     </main>
+
+    <dialog id="modal-confirmacion" class="modal-prevencion">
+      <div class="modal-content">
+        <h3>¿Deseas ingresar a este trámite?</h3>
+        <p>Estás a punto de iniciar el proceso para <strong id="modal-nombre-tramite">Servicio</strong>.</p>
+        <p><small>Asegúrate de contar con tus credenciales correctas antes de continuar para evitar el bloqueo del usuario.</small></p>
+        <div class="modal-acciones">
+          <button type="button" class="btn-modal-cancelar" onclick="document.getElementById('modal-confirmacion').close()">
+            Cancelar
+          </button>
+          <a href="#" id="btn-modal-continuar" class="btn-modal-confirmar">
+            Sí, Continuar
+          </a>
+        </div>
+      </div>
+    </dialog>
+
+    <script>
+      function abrirModalConfirmacion(nombreTramite) {
+        document.getElementById('modal-nombre-tramite').innerText = nombreTramite;
+        document.getElementById('modal-confirmacion').showModal();
+      }
+    </script>
 
     <!-- =====================================================
          FOOTER

@@ -45,6 +45,15 @@
 
     <main class="pensionistas-main">
 
+        <div class="top-nav-bar">
+            <nav aria-label="Ruta de navegación">
+                <small><a href="../index.html">Inicio</a> &gt; <span>Pensionistas</span></small>
+            </nav>
+            <button type="button" class="btn-volver" onclick="history.back()">
+                ← Volver a la página anterior
+            </button>
+        </div>
+
         <section class="pensionistas-hero">
             <h1>Pensionistas</h1>
             <p>
@@ -53,6 +62,20 @@
                 y otros servicios disponibles del IESS.
             </p>
         </section>
+
+        <div class="tramites-alert warning-alert" role="region" aria-label="Instrucciones previas para pensionistas">
+            <div class="tramites-alert-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true" width="24" height="24">
+                    <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"></circle>
+                    <path d="M12 8v4" stroke="currentColor" stroke-width="2"></path>
+                    <path d="M12 16h.01" stroke="currentColor" stroke-width="2"></path>
+                </svg>
+            </div>
+            <div class="tramites-alert-text">
+                <strong>Verificación previa de datos:</strong>
+                <p>Asegúrate de contar con tu clave de jubilado/pensionista activa y tener verificada tu cuenta bancaria registrada para la acreditación de haberes antes de ingresar.</p>
+            </div>
+        </div>
 
         <section class="cards">
             <article class="card">
@@ -83,7 +106,36 @@
                 <a href="./consultas.html" class="btn">Ver Certificado</a>
             </article>
         </section>
+
+        <div class="bottom-control-bar">
+            <a href="../index.html" class="btn-cancelar">Cancelar y volver al Inicio</a>
+        </div>
+        
     </main>
+
+    <dialog id="modal-confirmacion" class="modal-prevencion">
+        <div class="modal-content">
+            <h3>¿Deseas acceder a esta sección?</h3>
+            <p>Estás a punto de ingresar al módulo de <strong id="modal-nombre-tramite">Servicio</strong>.</p>
+            <p><small>Verifica que tus credenciales de pensionista estén vigentes para evitar bloqueos del sistema.</small></p>
+            <div class="modal-acciones">
+                <button type="button" class="btn-modal-cancelar" onclick="document.getElementById('modal-confirmacion').close()">
+                    Cancelar
+                </button>
+                <a href="#" id="btn-modal-continuar" class="btn-modal-confirmar">
+                    Sí, Continuar
+                </a>
+            </div>
+        </div>
+    </dialog>
+
+    <script>
+        function abrirModalConfirmacion(nombreTramite, urlDestino) {
+            document.getElementById('modal-nombre-tramite').innerText = nombreTramite;
+            document.getElementById('btn-modal-continuar').setAttribute('href', urlDestino);
+            document.getElementById('modal-confirmacion').showModal();
+        }
+    </script>
 
     <footer>
         <img src="../img/Iess.png" alt="Logo IESS">
