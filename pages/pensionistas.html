@@ -1,164 +1,144 @@
 <!DOCTYPE html>
+
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pensionistas - IESS</title>
-    <link rel="stylesheet" href="../css/styles.css">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pensionistas - IESS</title>
+<link href="../css/styles.css" rel="stylesheet"/>
 </head>
-<body>
-
-    <header>
-
-        <details>
-            <summary>☰ Menú</summary>
-            <nav>
-                <ul>
-                    <li><a href="./jorgerueda-afiliados.html">Afiliados</a></li>
-                    <li><a href="./pensionistas.html">Pensionistas</a></li>
-                    <li><a href="./empleadores.html">Empleadores</a></li>
-                    <li><a href="./atencion-ciudadana.html">Atención ciudadana</a></li>
-                    <li><a href="./noticias-y-avisos.html">Noticias y avisos</a></li>
-                    <li><a href="./consultas.html">Consultas</a></li>
-                    <li><a href="./contacto.html">Contacto</a></li>
-                </ul>
-            </nav>
-        </details>
-
-        <img src="../img/Iess.png" alt="Logo IESS">
-
-        <nav>
-            <ul>
-                <li><a href="../index.html">Inicio</a></li>
-                <li><a href="./marielenavasquez-salud.html">Salud</a></li>
-                <li><a href="./tramites-en-linea.html">Trámites en línea</a></li>
-                <li><a href="./ayuda-y-soporte.html">Ayuda y soporte</a></li>
-            </ul>
-        </nav>
-
-        <form action="#" method="get">
-            <input type="search" placeholder="Buscar" aria-label="Buscar en el sitio">
-            <button type="submit"></button>
-        </form>
-
-    </header>
-
-    <main class="pensionistas-main">
-
-        <div class="top-nav-bar">
-            <nav aria-label="Ruta de navegación">
-                <small><a href="../index.html">Inicio</a> &gt; <span>Pensionistas</span></small>
-            </nav>
-            <button type="button" class="btn-volver" onclick="history.back()">
+<body><a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+<header>
+<details>
+<summary>☰ Menú</summary>
+<nav aria-label="Navegación principal">
+<ul>
+<li><a href="./jorgerueda-afiliados.html">Afiliados</a></li>
+<li><a href="./pensionistas.html">Pensionistas</a></li>
+<li><a href="./empleadores.html">Empleadores</a></li>
+<li><a href="./atencion-ciudadana.html">Atención ciudadana</a></li>
+<li><a href="./noticias-y-avisos.html">Noticias y avisos</a></li>
+<li><a href="./consultas.html">Consultas</a></li>
+<li><a href="./contacto.html">Contacto</a></li>
+</ul>
+</nav>
+</details>
+<img alt="Logo IESS" src="../img/Iess.png"/>
+<nav aria-label="Navegación secundaria">
+<ul>
+<li><a href="../index.html">Inicio</a></li>
+<li><a href="./marielenavasquez-salud.html">Salud</a></li>
+<li><a href="./tramites-en-linea.html">Trámites en línea</a></li>
+<li><a href="./ayuda-y-soporte.html">Ayuda y soporte</a></li>
+</ul>
+</nav>
+<form action="./consultas.html" data-site-search="true" method="get" role="search">
+<input aria-label="Buscar en el sitio" name="q" placeholder="Buscar" type="search"/>
+<button aria-label="Buscar" type="submit"></button>
+</form>
+</header>
+<main class="pensionistas-main" id="contenido">
+<div class="top-nav-bar">
+<nav aria-label="Ruta de navegación">
+<small><a href="../index.html">Inicio</a> &gt; <span>Pensionistas</span></small>
+</nav>
+<button class="btn-volver" onclick="history.back()" type="button">
                 ← Volver a la página anterior
             </button>
-        </div>
-
-        <section class="pensionistas-hero">
-            <h1>Pensionistas</h1>
-            <p>
+</div>
+<section class="pensionistas-hero">
+<h1>Pensionistas</h1>
+<p>
                 En esta sección los pensionistas pueden consultar información sobre
                 pensiones por jubilación, invalidez, montepío, pagos, certificados
                 y otros servicios disponibles del IESS.
             </p>
-        </section>
-
-        <div class="tramites-alert warning-alert" role="region" aria-label="Instrucciones previas para pensionistas">
-            <div class="tramites-alert-icon">
-                <svg viewBox="0 0 24 24" aria-hidden="true" width="24" height="24">
-                    <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"></circle>
-                    <path d="M12 8v4" stroke="currentColor" stroke-width="2"></path>
-                    <path d="M12 16h.01" stroke="currentColor" stroke-width="2"></path>
-                </svg>
-            </div>
-            <div class="tramites-alert-text">
-                <strong>Verificación previa de datos:</strong>
-                <p>Asegúrate de contar con tu clave de jubilado/pensionista activa y tener verificada tu cuenta bancaria registrada para la acreditación de haberes antes de ingresar.</p>
-            </div>
-        </div>
-
-        <section class="cards">
-            <article class="card">
-                <img src="../img/icono - jubilacion.svg" alt="Icono Jubilación">
-                <h2>Jubilación</h2>
-                <p>Conoce los requisitos y procedimientos para tu jubilación</p>
-                <a href="./consultas.html" class="btn">Ver Jubilación</a>
-            </article>
-
-            <article class="card">
-                <img src="../img/icono  - consultas.svg" alt="Icono Consultas">
-                <h2>Consultas</h2>
-                <p>Solicita y descarga tus certificante de pensión y aporte</p>
-                <a href="./consultas.html" class="btn">Ver Consulta</a>
-            </article>
-
-            <article class="card">
-                <img src="../img/icono - pagos.svg" alt="Icono Pagos">
-                <h2>Pagos</h2>
-                <p>Realiza consultas sobre tus aportes, pensión y trámites</p>
-                <a href="./consultas.html" class="btn">Ver Pago</a>
-            </article>
-
-            <article class="card">
-                <img src="../img/icono - certificados.svg" alt="Icono Certificados">
-                <h2>Certificados</h2>
-                <p>Consulta y descarga tu comprobante de pago de pensión</p>
-                <a href="./consultas.html" class="btn">Ver Certificado</a>
-            </article>
-        </section>
-
-        <div class="bottom-control-bar">
-            <a href="../index.html" class="btn-cancelar">Cancelar y volver al Inicio</a>
-        </div>
-        
-    </main>
-
-    <dialog id="modal-confirmacion" class="modal-prevencion">
-        <div class="modal-content">
-            <h3>¿Deseas acceder a esta sección?</h3>
-            <p>Estás a punto de ingresar al módulo de <strong id="modal-nombre-tramite">Servicio</strong>.</p>
-            <p><small>Verifica que tus credenciales de pensionista estén vigentes para evitar bloqueos del sistema.</small></p>
-            <div class="modal-acciones">
-                <button type="button" class="btn-modal-cancelar" onclick="document.getElementById('modal-confirmacion').close()">
+</section>
+<div aria-label="Instrucciones previas para pensionistas" class="tramites-alert warning-alert" role="region">
+<div class="tramites-alert-icon">
+<svg aria-hidden="true" height="24" viewbox="0 0 24 24" width="24">
+<circle cx="12" cy="12" fill="none" r="9" stroke="currentColor" stroke-width="2"></circle>
+<path d="M12 8v4" stroke="currentColor" stroke-width="2"></path>
+<path d="M12 16h.01" stroke="currentColor" stroke-width="2"></path>
+</svg>
+</div>
+<div class="tramites-alert-text">
+<strong>Verificación previa de datos:</strong>
+<p>Asegúrate de contar con tu clave de jubilado/pensionista activa y tener verificada tu cuenta bancaria registrada para la acreditación de haberes antes de ingresar.</p>
+</div>
+</div>
+<section class="cards">
+<article class="card">
+<img alt="Icono Jubilación" src="../img/icono - jubilacion.svg"/>
+<h2>Jubilación</h2>
+<p>Conoce los requisitos y procedimientos para tu jubilación</p>
+<a class="btn" href="./consultas.html">Ver Jubilación</a>
+</article>
+<article class="card">
+<img alt="Icono Consultas" src="../img/icono  - consultas.svg"/>
+<h2>Consultas</h2>
+<p>Solicita y descarga tus certificante de pensión y aporte</p>
+<a class="btn" href="./consultas.html">Ver Consulta</a>
+</article>
+<article class="card">
+<img alt="Icono Pagos" src="../img/icono - pagos.svg"/>
+<h2>Pagos</h2>
+<p>Realiza consultas sobre tus aportes, pensión y trámites</p>
+<a class="btn" href="./consultas.html">Ver Pago</a>
+</article>
+<article class="card">
+<img alt="Icono Certificados" src="../img/icono - certificados.svg"/>
+<h2>Certificados</h2>
+<p>Consulta y descarga tu comprobante de pago de pensión</p>
+<a class="btn" href="./consultas.html">Ver Certificado</a>
+</article>
+</section>
+<div class="bottom-control-bar">
+<a class="btn-cancelar" href="../index.html">Cancelar y volver al Inicio</a>
+</div>
+</main>
+<dialog class="modal-prevencion" id="modal-confirmacion">
+<div class="modal-content">
+<h3>¿Deseas acceder a esta sección?</h3>
+<p>Estás a punto de ingresar al módulo de <strong id="modal-nombre-tramite">Servicio</strong>.</p>
+<p><small>Verifica que tus credenciales de pensionista estén vigentes para evitar bloqueos del sistema.</small></p>
+<div class="modal-acciones">
+<button class="btn-modal-cancelar" onclick="document.getElementById('modal-confirmacion').close()" type="button">
                     Cancelar
                 </button>
-                <a href="#" id="btn-modal-continuar" class="btn-modal-confirmar">
+<button class="btn-modal-confirmar" id="btn-modal-continuar" type="button">
                     Sí, Continuar
-                </a>
-            </div>
-        </div>
-    </dialog>
-
-    <script>
+                </button>
+</div>
+</div>
+</dialog>
+<script>
         function abrirModalConfirmacion(nombreTramite, urlDestino) {
             document.getElementById('modal-nombre-tramite').innerText = nombreTramite;
             document.getElementById('btn-modal-continuar').setAttribute('href', urlDestino);
             document.getElementById('modal-confirmacion').showModal();
         }
     </script>
-
-    <footer>
-        <img src="../img/Iess.png" alt="Logo IESS">
-    </footer>
-
- <nav class="mobile-nav" aria-label="Navegación móvil">
-    <a href="../index.html">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8"></path><path d="M5 10v10h14V10M9 20v-6h6v6"></path></svg>
-      <span>Inicio</span>
-    </a>
-    <a href="./marielenavasquez-salud.html">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"></path><path d="M20 5c-2-2-5-2-7 0l-1 1-1-1C9 3 6 3 4 5c-3 3-2 8 1 11l7 6 7-6c3-3 4-8 1-11z"></path></svg>
-      <span>Salud</span>
-    </a>
-    <a href="./tramites-en-linea.html">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"></path><path d="M8 10h8M8 14h5"></path></svg>
-      <span>Trámites</span>
-    </a>
-    <a href="./ayuda-y-soporte.html">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.7 9a2.4 2.4 0 1 1 3.5 2.1c-.8.4-1.2 1-1.2 1.9M12 17h.01"></path></svg>
-      <span>Ayuda</span>
-    </a>
-  </nav>
-
-</body>
+<footer>
+<img alt="Logo IESS" src="../img/Iess.png"/>
+</footer>
+<nav aria-label="Navegación móvil" class="mobile-nav">
+<a href="../index.html">
+<svg aria-hidden="true" viewbox="0 0 24 24"><path d="m3 11 9-8 9 8"></path><path d="M5 10v10h14V10M9 20v-6h6v6"></path></svg>
+<span>Inicio</span>
+</a>
+<a href="./marielenavasquez-salud.html">
+<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"></path><path d="M20 5c-2-2-5-2-7 0l-1 1-1-1C9 3 6 3 4 5c-3 3-2 8 1 11l7 6 7-6c3-3 4-8 1-11z"></path></svg>
+<span>Salud</span>
+</a>
+<a href="./tramites-en-linea.html">
+<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M3 6h18v12H3z"></path><path d="M8 10h8M8 14h5"></path></svg>
+<span>Trámites</span>
+</a>
+<a href="./ayuda-y-soporte.html">
+<svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M9.7 9a2.4 2.4 0 1 1 3.5 2.1c-.8.4-1.2 1-1.2 1.9M12 17h.01"></path></svg>
+<span>Ayuda</span>
+</a>
+</nav>
+<script defer="" src="../js/site.js"></script></body>
 </html>
